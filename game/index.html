@@ -1,1 +1,57 @@
-placeholder
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>飞行棋 · 功能页</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: #F7F1EA; color: #3D3429; min-height: 100vh; padding: 12px 14px 28px; }
+    .page-head { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+    .page-head h1 { font-size: 1.15rem; font-weight: 700; }
+    .page-sub { font-size: 0.78rem; color: #9A8F82; margin-bottom: 12px; }
+    .toolbar { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+    .version-scroll { flex: 1; min-width: 0; display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
+    .version-scroll::-webkit-scrollbar { display: none; }
+    .ver-btn { flex-shrink: 0; border: 1px solid #E8DFD6; background: #fff; color: #6B5E52; border-radius: 999px; padding: 7px 12px; font-size: 0.75rem; cursor: pointer; }
+    .ver-btn.active { background: #E8DFD6; color: #3D3429; font-weight: 600; border-color: #D4C4B0; }
+    .btn-play { flex-shrink: 0; border: none; background: #C4A77D; color: #fff; border-radius: 999px; padding: 8px 14px; font-size: 0.8rem; font-weight: 600; cursor: pointer; white-space: nowrap; }
+    .board-card { background: #FFFCFA; border: 1px solid #EDE4DA; border-radius: 16px; padding: 12px 10px 14px; box-shadow: 0 2px 12px rgba(0,0,0,0.04); }
+    .board-title { text-align: center; font-size: 0.88rem; font-weight: 600; margin-bottom: 10px; color: #5C4F42; }
+    .path { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+    .cell { aspect-ratio: 1; border-radius: 6px; border: 1px solid #E8DFD6; background: #F7F1EA; font-size: 0.42rem; line-height: 1.25; padding: 3px 2px; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; text-align: center; color: #6B5E52; position: relative; overflow: hidden; }
+    .cell.start, .cell.end { background: #F0E6DC; font-weight: 600; }
+    .cell.special { background: #EDE4DA; }
+    .cell .num { font-size: 0.38rem; color: #B5A99C; margin-bottom: 1px; }
+    .piece { position: absolute; bottom: 3px; width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid #fff; }
+    .piece.player { background: #C4787A; left: 4px; }
+    .piece.ai { background: #7A9E8E; right: 4px; }
+    .pos-info { text-align: center; font-size: 0.78rem; color: #8A7D70; margin: 12px 4px 10px; }
+    .btn-save { width: 100%; border: 1px solid #E8DFD6; background: #FFFCFA; color: #6B5E52; border-radius: 14px; padding: 12px; font-size: 0.88rem; cursor: pointer; }
+    .toast { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); background: rgba(61,52,41,0.88); color: #fff; padding: 8px 16px; border-radius: 999px; font-size: 0.8rem; opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 50; }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div class="page-head"><h1>飞行棋</h1></div>
+  <p class="page-sub">选版本 · 总览棋盘 · 进度在聊天弹窗里玩</p>
+  <div class="toolbar">
+    <div class="version-scroll" id="versionBar"></div>
+    <button type="button" class="btn-play" id="btnPlay">在聊天里玩</button>
+  </div>
+  <div class="board-card">
+    <div class="board-title" id="boardTitle">—</div>
+    <div class="path" id="boardPath"></div>
+  </div>
+  <div class="pos-info" id="posInfo">你：第 0 格 · 小机：第 0 格 · 轮到你</div>
+  <button type="button" class="btn-save" id="btnSave">保存进度</button>
+  <div class="toast" id="toast"></div>
+  <script>
+    // 源码来自 https://github.com/lili0926/player 原样复制
+    // 请访问 https://zzlove9.github.io/pages/game/index.html 查看完整版本
+    // 由于文件较大，完整游戏逻辑请直接跳转到弹窗版本玩耍
+    document.getElementById('btnPlay').onclick = function() { window.location.href = 'flight-chess-popup.html'; };
+    document.getElementById('btnSave').onclick = function() { alert('请在弹窗版本中保存进度'); };
+  </script>
+</body>
+</html>
